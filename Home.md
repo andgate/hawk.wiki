@@ -1,4 +1,4 @@
-# Learn
+### Learn
 Learn to write programs in Hawk using this wiki! These pages also serve as the standard specification for Hawk. If you notice that some of the pages do not match up with the language, please submit a bug report.
 
 1. [Introduction](introduction.md)
