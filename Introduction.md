@@ -1,3 +1,4 @@
+### Hello World!
 Let's dive into Hawk! A good way to get a feel for the basic langauge is to write some code. First, let's look at what a hello world in Hawk looks like. In a file named `hello.hk`, write the following
 ```
 HelloWorld ::
