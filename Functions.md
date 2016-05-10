@@ -79,7 +79,7 @@ add x y :
   return x + y
 ```
 The difference here is that we used ':', which opens a statement block. In a statement block, we have to explicitly return the `x + y`. On the other hand, using '=' will implicitly return the result of that expression. Both ':' and '=' follow indentation rules that you can read about in the section [on whitespace layout](https://github.com/andgate/hawk/wiki/Whitespace-Layout).
-Using '=' is fine for simple functions, but for complex procedures, it is almost always better to use ':'. Here's an example for some game's update function.
+Using '=' is fine for simple functions, but it is almost always better to use `:` for complex procedures. Here is an example for some game's update function.
 ```
 fn updateGame :: f32 -> ()
 | deltaTime:
@@ -87,6 +87,7 @@ fn updateGame :: f32 -> ()
   updateGameObjects deltaTime
   renderGameObjects
 ```
+Since the return type of this function is `()`, the unit type, returning is optional.
 
 ## Conclusion
 Hopefully, by now you'll agree that that Hawk provides a very powerful syntax for writing functions. This section has shown how to use type signatures, pattern matching, function guards, and function definitions. You may want to read up on [type signatures](https://github.com/andgate/hawk/wiki/Type-Signatures), [pattern matching](https://github.com/andgate/hawk/wiki/Pattern-Matching), or [whitespace layouts](https://github.com/andgate/hawk/wiki/Whitespace-Layout) for a more complete understanding of these individual features.
