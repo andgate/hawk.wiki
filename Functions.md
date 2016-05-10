@@ -77,4 +77,4 @@ In Hawk, even the way you define functions has some magic power. While all the f
 add x y :
   return x + y
 ```
-The difference here is that we used ':', which opens a statement block. In a statement block, we have to explicitly return the `x + y`. On the other hand, using '=' will implicitly return the result of that expression. Both ':' and '=' follow indentation rules that you can read about in the section 
+The difference here is that we used ':', which opens a statement block. In a statement block, we have to explicitly return the `x + y`. On the other hand, using '=' will implicitly return the result of that expression. Both ':' and '=' follow indentation rules that you can read about in the section [on whitespace layout](https://github.com/andgate/hawk/wiki/Whitespace-Layout).
