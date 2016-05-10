@@ -5,9 +5,9 @@ Single line comments are marked with `//`.
 ```
 // This is a single line comment.
 
-$ val : Int = 1234 // This comment is at the end of a line
+let val :: i32 = 1234 // This comment is at the end of a line
 
-// $ commented_val : Int = 5678 // This line is commented out
+// let commented_val :: i32 = 5678 // This line is commented out
 ```
 
 ### Multi-Line Comments
