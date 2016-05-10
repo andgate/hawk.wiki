@@ -45,4 +45,36 @@ fn and :: bool -> bool -> bool
 | false _ = false
 ```
 Notice the use of `_`, which is the wildcard pattern. It will match any input and does not produce a binding.
-Another neat 
+
+## Function Guards
+Sometimes, all a function needs to do is a conditional if/else on some input and select some output. The FizzBuzz function is classic example of this. Given some number, x, if x is divisible by three, print "Fizz", If divisible by five, print "Buzz". If divisible by both three and five, print "FizzBuzz". Otherwise, just print the number.
+With guards, this kind of function is a piece of cake to write.
+```
+fn fizzbuzz :: i32 -> String
+| n * n % 15 == 0 = "FizzBuzz"
+    * n % 3  == 0 = "Fizz"
+    * n % 5  == 0 = "Buzz"
+    * _           = toString n
+```
+Guards begin with `*` and consist of a boolean expression, followed by function a function definition. The same function, written without guards would look like...
+```
+fn fizzbuzz :: i32 -> String
+| n = 
+  if n % 15 == 0 then
+    "FizzBuzz"
+  elif n % 3  == 0 then
+    "Fizz"
+  elif n % 5  == 0 then
+    "Buzz"
+  else
+    toString n
+```
+Yuck!
+
+## Function Definitions
+In Hawk, even the way you define functions has some magic power. While all the functions so far have had definitions that consist of an `=` followed by an expression, that is not the only way to define functions. For instance, the add function could be written as
+```
+add x y :
+  return x + y
+```
+The difference here is that we used ':', which opens a statement block. In a statement block, we have to explicitly return the `x + y`. On the other hand, using '=' will implicitly return the result of that expression. Both ':' and '=' follow indentation rules that you can read about in the section 
