@@ -89,5 +89,25 @@ fn updateGame :: f32 -> ()
 ```
 Since the return type of this function is `()`, the unit type, returning is optional.
 
+## Function Overloading
+A language like Haskell can't support function overloading. This is because, in Haskell, function type signatures are separate from function definitions. The two are free to float around, and this causes a problem.
+```
+add :: Int -> Int -> Int
+add :: Double -> Double -> Double
+
+... some code ...
+
+add x y = x + y
+add x y = x + y
+```
+Can you tell which type signature goes with which definition? Neither can the compiler. Function overloading is a useful feature of any programming language, and while Haskell has a nice, clean syntax, this has always bugged me. In Hawk, function syntax was designed so type signatures are attached to the rest of the function. While they are optional, this allows for functions to be overloaded. So you can have two functions that share the same name with a different type signature.
+```
+fn add :: i32 -> i32 -> i32
+| x y = x + y
+
+fn add :: f64 -> f64 -> f64
+| x y = x + y
+``` 
+
 ## Conclusion
 Hopefully, by now you'll agree that that Hawk provides a very powerful syntax for writing functions. This section has shown how to use type signatures, pattern matching, function guards, and function definitions. You may want to read up on [type signatures](https://github.com/andgate/hawk/wiki/Type-Signatures), [pattern matching](https://github.com/andgate/hawk/wiki/Pattern-Matching), or [whitespace layouts](https://github.com/andgate/hawk/wiki/Whitespace-Layout) for a more complete understanding of these individual features.
