@@ -15,7 +15,8 @@ What's going on here? `i32 -> i32 -> i32` is the type signature of the function,
 fn add :: i32 -> i32 -> i32
 | x y = x + y
 ```
-Ah, that looks better. While it may seem a bit much for a simple add function, the notation we have here is a very powerful tool for structuring functions. This is because of the notation used for type signatures and the parameter list notation. 
+Ah, that looks better. While it may seem a bit much for a simple add function, the notation we have here is a very powerful tool for structuring functions. This is because of the notation used for type signatures and the parameter list notation.
+
 ## Type signatures
 First, let's talk about the notation for type signatures. Borrowed from Haskell, this notation makes it possible to write some very interesting functions. Say we want to write a function that can take a value of any type and just return that value with the same type. That is, we want parametric polymorphism. We can use *type variables* to accomplish this.
 ```
@@ -26,7 +27,7 @@ This type signature says "take an type `a` and produce a type `a`". Any lowercas
 ```
 fn id x = x
 ```
-and the compiler will infer the most generic type possible for `id`, which in this case is `a -> a`. Type signatures are a very powerful way of expression functions, and you can read more about them in a later section.
+and the compiler will infer the most generic type possible for `id`, which in this case is `a -> a`. Type signatures are a very powerful way of expression functions, and you can read more about them [in a later section](https://github.com/andgate/hawk/wiki/Type-Signatures).
 Let's turn our attention to parameter list declarations, that is, the `| x y` part of the `add` function from earlier. 
 
 ## Pattern Matching
@@ -44,7 +45,7 @@ fn and :: bool -> bool -> bool
 | true x  = x
 | false _ = false
 ```
-Notice the use of `_`, which is the wildcard pattern. It will match any input and does not produce a binding.
+Notice the use of `_`, which is the wildcard pattern. It will match any input and does not produce a binding. Patterns are very powerful, and you can read all about them in the section on [pattern matching](https://github.com/andgate/hawk/wiki/Pattern-Matching).
 
 ## Function Guards
 Sometimes, all a function needs to do is a conditional if/else on some input and select some output. The FizzBuzz function is classic example of this. Given some number, x, if x is divisible by three, print "Fizz", If divisible by five, print "Buzz". If divisible by both three and five, print "FizzBuzz". Otherwise, just print the number.
@@ -78,3 +79,14 @@ add x y :
   return x + y
 ```
 The difference here is that we used ':', which opens a statement block. In a statement block, we have to explicitly return the `x + y`. On the other hand, using '=' will implicitly return the result of that expression. Both ':' and '=' follow indentation rules that you can read about in the section [on whitespace layout](https://github.com/andgate/hawk/wiki/Whitespace-Layout).
+Using '=' is fine for simple functions, but for complex procedures, it is almost always better to use ':'. Here's an example for some game's update function.
+```
+fn updateGame :: f32 -> ()
+| deltaTime:
+  updateInput deltaTime
+  updateGameObjects deltaTime
+  renderGameObjects
+```
+
+## Conclusion
+Hopefully, by now you'll agree that that Hawk provides a very powerful syntax for writing functions. This section has shown how to use type signatures, pattern matching, function guards, and function definitions. You may want to read up on [type signatures](https://github.com/andgate/hawk/wiki/Type-Signatures), [pattern matching](https://github.com/andgate/hawk/wiki/Pattern-Matching), or [whitespace layouts](https://github.com/andgate/hawk/wiki/Whitespace-Layout) for a more complete understanding of these individual features.
