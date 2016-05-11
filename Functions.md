@@ -79,7 +79,7 @@ add x y :
   return x + y
 ```
 The difference here is that we used `:` , which opens a statement block. In a statement block, we have to explicitly return the `x + y`. On the other hand, using `=` will implicitly return the result of that expression. Both `:` and `=` follow indentation rules that you can read about in the section [on whitespace layout](https://github.com/andgate/hawk/wiki/Whitespace-Layout).
-Using '=' is fine for simple functions, but it is almost always better to use `:` for complex procedures. Here is an example for some game's update function.
+Using `=` is fine for simple functions, but it is almost always better to use `:` for complex procedures. Here is an example for some game's update function.
 ```
 fn updateGame :: f32 -> ()
 | deltaTime:
@@ -100,7 +100,7 @@ add :: Double -> Double -> Double
 add x y = x + y
 add x y = x + y
 ```
-Can you tell which type signature goes with which definition? Neither can the compiler. Function overloading is a useful feature of any programming language, and while Haskell has a nice, clean syntax, this has always bugged me. In Hawk, function syntax was designed so type signatures are attached to the rest of the function. While they are optional, this allows for functions to be overloaded. So you can have two functions that share the same name with a different type signature.
+Can you tell which type signature goes with which definition? I certainly can't, and neither can the compiler. Function overloading is a useful feature of any programming language, and while Haskell has a nice, clean syntax, this has always bugged me. In Hawk, function syntax was designed so type signatures are attached to the rest of the function. While type signatures are optional, this allows for functions to be overloaded. So you can have two functions that share the same name with a different type signature.
 ```
 fn add :: i32 -> i32 -> i32
 | x y = x + y
