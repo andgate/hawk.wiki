@@ -1,5 +1,5 @@
 # Functions
-Function notation in Hawk is a very powerful tool. Functions benefit from a powerful type system, pattern matching, guard statements, and even overloading.
+Function notation in Hawk is a very powerful tool. Functions benefit from a powerful type system, pattern matching, guard statements, and even function overloading.
 
 # Intro 
 A simple function is hawk is declared like this
