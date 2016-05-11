@@ -57,7 +57,7 @@ fn fizzbuzz :: i32 -> String
     * n % 5  == 0 = "Buzz"
     * _           = toString n
 ```
-Guards begin with `*` and consist of a boolean expression, followed by function a function definition. The same function, written without guards would look like...
+Guards begin with `*` and consist of a boolean expression, followed by a function definition. The same function, written without guards would look like...
 ```
 fn fizzbuzz :: i32 -> String
 | n = 
