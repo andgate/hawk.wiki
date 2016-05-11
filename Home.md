@@ -1,5 +1,5 @@
 ### Learn
-Learn to write programs in Hawk using this wiki! These pages also serve as the standard specification for Hawk. If you notice that some of the pages do not match up with the language, please submit a bug report.
+Learn to write programs in Hawk using this wiki! These pages also serve as the standard specification for Hawk. Hawk is still a prototype in development, and these pages are subject to change at anytime without notice.
 
 1. [Introduction](http://github.com/andgate/hawk/wiki/Introduction)
 2. [Comments](http://github.com/andgate/hawk/wiki/Comments)
