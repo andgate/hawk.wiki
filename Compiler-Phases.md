@@ -2,9 +2,9 @@
   
 Compilation is split up into phases. These phases are designed specifically to allow Hawk to process massive projects with thousands of large files, without totally smashing the ram. To accomplish this, only one file or ast should be held in memory at a time, though these phases will allow for some parallel processing to occur.
 
-The phases are:
+The phases are:  
    1) Metadata Collection  
-   2) Name Validation  
+   2) Name Checking
    3) Broad Type Inference  
    4) Narrow Type Inference  
    5) Type Checking  
@@ -14,6 +14,8 @@ The phases are:
 Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.
 
 Phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 7 doesn't need an AST. A broad phase passes through the whole module list. A narrow phase works on a currently loaded module, and are done together with other narrow phases.
+
+This article assumes that the project manager has downloaded and setup dependencies properly, and that hkc will track those dependencies and consider them with other dependencies during tasks such as name checking and type checking.
 
 ## Phase 1: Metadata Collection
   
@@ -27,7 +29,7 @@ d) Serialize the the Module.Meta ast to the metadata tmp directory, using the mo
   
 This is intended to be done with JSON, but a sqlite database may turn out to be more appropriate. Anyways, when the temporary metadata directory is filled up, the compiler is ready for the next phase. 
   
-## Phase 2: Name Validation
+## Phase 2: Name Checking
   
 Ensuring each name in an expression ast has been declared is the next task. With the names of all the module items cached in serialized metadata, is is now possible to traverse the expressions in the syntax ast and validate that all the names are declared, at least in a higher scope.  
   
