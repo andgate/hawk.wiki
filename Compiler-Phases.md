@@ -4,7 +4,7 @@ Compilation is split up into phases. These phases are designed specifically to a
 
 The phases are:  
    1) Metadata Collection  
-   2) Name Checking
+   2) Name Checking  
    3) Broad Type Inference  
    4) Narrow Type Inference  
    5) Type Checking  
