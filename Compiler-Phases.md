@@ -12,15 +12,7 @@ The phases are:
 
 Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.
 
-## Phase Progression
-
-The phase progression isn't constant, and narrows to work on single files between 3 and 4.
-1) Phase 1 is applied to each file.
-2) Phase 2 is applied to each file.
-3) Phase 3 is applied to each file.
-4) Phases 4, 5, 6 is applied to each file before moving on to the next.
-
-Another way of putting this is that phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 7 is basically just clean up, and won't touch any of the source files.
+Phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 7 doesn't need an AST. A broad phase passes through the whole module list. A narrow phase works on a currently loaded module, and are done together with other narrow phases.
 
 ## Phase 1: Metadata Collection
   
