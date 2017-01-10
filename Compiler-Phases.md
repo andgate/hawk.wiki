@@ -4,20 +4,23 @@ Compilation is split up into phases. These phases are designed specifically to a
 The phases are:  
    1) Metadata Collection  
    2) Name Validation
-   3) Type Inference - Broad Phase
-   4) Type Inference - Narrow Phase
+   3) Broad Type Inference
+   4) Narrow Type Inference
    5) Type Checking
    6) Code generation
+   7) Linking
 
 Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.
 
 ## Phase Progression
 
-The phases progression isn't constant, and changes between 3 and 4.
+The phase progression isn't constant, and narrows to work on single files between 3 and 4.
 1) Phase 1 is applied to each file.
 2) Phase 2 is applied to each file.
 3) Phase 3 is applied to each file.
-4) For each file, apply phase 4, 5, 6. 
+4) Phases 4, 5, 6 is applied to each file before moving on to the next.
+
+Another way of putting this is that phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 7 is basically just clean up, and won't touch any of the source files.
 
 ## Phase 1: Metadata Collection
   
@@ -46,7 +49,7 @@ Typically, the name validation needs to keep track of some state. The main conce
 
 (overloaded function names?? name shadowing and renaming??)
 
-## Phase 3: Type Inference - Broad Phase 
+## Phase 3: Type Inference - Broad
 
 Now, it's time to figure out the types not given for items like functions and variables. Since typing is an automatic, optional facility, the compiler can infer the types for a given symbol to a certain degree. Type inference algorithms are fairly complex, but essentially they carry a table of names to types and use the table to reason type signatures of functions and variables.
 
@@ -61,6 +64,14 @@ Basically, the steps for each file are as follows:
 4) Repeat steps 1-3 until the last module is run through.
 5) If there are errors, report them, otherwise, go through each metadata file and upgrade it to MetaSyntax.Typed. (maybe be a way around this)
 
-## Phase 4: Type Inference - Narrow Phase
+## Phase 4: Type Inference - Narrow
+This is the first phase of the narrow phases. The goal of narrow type inference is to fill out the types of the expressions in a module. With fully type metadata, this part is a piece of cake, and basically just involves running type inference over the tree, and then upgrading the ast from valid to typed.
+
 ## Phase 5: Type Checking
+With a fully typed ast, we can now check the ast and ensure that all the types are unified completely. I'll leave the nitty gritty bits of type checking for another article.
+
 ## Phase 6: Code generation
+Now that the module has passed name and type checkers, it is time convert the syntax ast into llvm ast and produce .ll files.
+
+## Phase 7: Binary Generation
+With a .ll file produced for each .hk file, the .ll files can be further compiled to .o files and linked together as either an executable or a library.
