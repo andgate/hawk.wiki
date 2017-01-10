@@ -8,8 +8,8 @@ The phases are:
    3) Broad Type Inference  
    4) Narrow Type Inference  
    5) Type Checking  
-   6) Code generation  
-   7) Linking  
+   6) Code Generation  
+   7) Binary Generation
 
 Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.
 
