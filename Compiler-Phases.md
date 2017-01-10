@@ -15,7 +15,7 @@ Note: For now, Hawk is too young too have an optimization phase, but at some poi
 
 Phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 7 doesn't need an AST. A broad phase passes through the whole module list. A narrow phase works on a currently loaded module, and are done together with other narrow phases.
 
-This article assumes that the project manager has downloaded and setup dependencies properly, and that hkc will track those dependencies and consider them with other dependencies during tasks such as name checking and type checking.
+This article assumes that the project manager has downloaded and setup dependencies properly, and that hkc will track those dependencies and consider them with other dependencies during tasks such as name checking and type checking. If included, this would be phase 0.
 
 ## Phase 1: Metadata Collection
   
