@@ -6,11 +6,11 @@ Compilation is split up into phases. These phases are designed specifically to a
   
 While headers are an very useful source of information for a compiler, they are a burden for the programmer.Most modern languages do away with headers, and simply collect and store their own metadata. Hawk follows this trend. Metadata is an expressionless form of the ast. This is a lightweight way to store information about a module. Essentially, metadata collection enables quick access to the properties of an item, such as name and type. This is required by later phases.  
 
-Metadata Collection is a process that is applied to each source file, and is easily done in parallel.
-a) Parse the file with a special metadata parser, resulting in a Module.Meta ast.
-b) Rename to items to their fully qualified forms.
-c) Generate any necessary metadata information, such as dependencies, name index, etc.
-d) Serialize the the Module.Meta ast to the metadata tmp directory, using the module's full pathname as the filename.
+Metadata Collection is a process that is applied to each source file, and is easily done in parallel.  
+a) Parse the file with a special metadata parser, resulting in a Module.Meta ast.  
+b) Rename to items to their fully qualified forms.  
+c) Generate any necessary metadata information, such as dependencies, name index, etc.  
+d) Serialize the the Module.Meta ast to the metadata tmp directory, using the module's full pathname as the filename.  
   
 This is intended to be done with JSON, but a sqlite database may turn out to be more appropriate.
   
