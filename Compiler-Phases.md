@@ -53,10 +53,6 @@ Typically, the name validation needs to keep track of some state. The main conce
 
 Now, it's time to figure out the types not given for items like functions and variables. Since typing is an automatic, optional facility, the compiler can infer the types for a given symbol to a certain degree. Type inference algorithms are fairly complex, but essentially they carry a table of names to types and use the table to reason type signatures of functions and variables.
 
-The type inference algorithm will run a bit differently than you'd expect. I don't want to get into the nitty gritty business of type inference here, but the gist of it is that sometimes expressions reference symbols from another module, and that means that type inference has to deal with some dependencies.
-
-Of course, type inference is all about figuring out dependencies: that's how types are essentially inferred. However, in this case, going between dependencies incurs a huge cost: having to load and parse a file, and maybe even keep it in memory.
-
 Basically, the steps for each file are as follows:
 1) Parse a module, get list of items.
 2) Discard the items with a known type, updating the metadata to have that type. Types will be kept as (Maybe Type.Valid) until later in the phase.
