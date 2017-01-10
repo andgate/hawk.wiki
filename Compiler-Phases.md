@@ -1,9 +1,9 @@
 ### Introduction
-
+  
 Compilation is split up into phases. These phases are designed specifically to allow Hawk to process massive projects with thousands of large files, without totally smashing the ram. To accomplish this, only one file or ast should be held in memory at a time, though these phases will allow for some parallel processing to occur.
-
+  
 ## Phase 1: Metadata Collection
-
+  
 While headers are an very useful source of information for a compiler, they are a burden for the programmer. Most modern languages do away with headers, and simply collect and store their own metadata. Hawk follows this trend. Metadata is an expressionless form of the ast. This is a lightweight way to store information about a module. Essentially, metadata collection enables quick access to the properties of an item, such as name and type. This is required by later phases.
   
 Metadata Collection is a process that is applied to each source file, and is easily done in parallel.
@@ -17,9 +17,9 @@ This is intended to be done with JSON, but a sqlite database may turn out to be 
 With the temporary metadata directory is filled up, the compiler is ready for the next phase. 
   
 ## Phase 2: Name Validation
-
+  
 Ensuring each name in an expression ast has been declared is the next task. With the names of all the module items cached in serialized metadata, is is now possible to traverse the expressions in the syntax ast and validate that all the names are declared, at least in a higher scope.
-
+  
 Each source file can then be processed one at a time. However, since none of the metadata will change during this phase, this phase is open to parallelization. This phases only validates names.
 The steps for each file are as follows...
 1) Parse a given file to get a syntax ast.
