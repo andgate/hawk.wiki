@@ -2,18 +2,24 @@
   
 Compilation is split up into phases. These phases are designed specifically to allow Hawk to process massive projects with thousands of large files, without totally smashing the ram. To accomplish this, only one file or ast should be held in memory at a time, though these phases will allow for some parallel processing to occur.
 
-The phases are:  
+## Phases  
+Main Phase  (Configuration, phase execution)
+   0) Initial  
+Broad Phases  (Metadata collection, transformation, and validation)  
    1) Metadata Collection  
    2) Name Checking  
    3) Broad Type Inference  
+Narrow Phases  (AST validation, transformation, and output)  
    4) Narrow Type Inference  
    5) Type Checking  
    6) Code Generation  
-   7) Binary Generation
+  
+Other  
+   L) Binary Generation/Error Reporting & Clean-up  
 
-Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.
+Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.  
 
-Phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 7 doesn't need an AST. A broad phase passes through the whole module list. A narrow phase works on a currently loaded module, and are done together with other narrow phases.
+Phases 1-3 are broad phases, and phases 4-6 are narrow phases. Phase 0 consists of initial compiler routines. Phase L, the last phase, is in charge of wrapping things up, generating binaries, reporting errors, and do clean-up of unnecessary temporary files. A broad phase passes through the whole module list. A narrow phase works on a currently loaded module, and are done together with other narrow phases.
 
 This article assumes that the project manager has downloaded and setup dependencies properly, and that hkc will track those dependencies and consider them with other dependencies during tasks such as name checking and type checking. If included, this would be phase 0.
 
