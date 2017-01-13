@@ -11,13 +11,13 @@ _1)_ Metadata Collection
 _2)_ Name Checking  
 _3)_ Broad Type Inference  
   
-Narrow Phases  (AST validation, transformation, and output)  
-   4) Narrow Type Inference  
-   5) Type Checking  
-   6) Code Generation  
+**Narrow Phases**  (AST validation, transformation, and output)  
+   _4)_ Narrow Type Inference  
+   _5)_ Type Checking  
+   _6)_ Code Generation  
   
-Other  
-   L) Binary Generation/Error Reporting & Clean-up  
+**Other**  
+   _L)_ Binary Generation/Error Reporting & Clean-up  
 
 Note: For now, Hawk is too young too have an optimization phase, but at some point, an optimization phase can be implemented before code gen.  
 
