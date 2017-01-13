@@ -5,10 +5,12 @@ Compilation is split up into phases. These phases are designed specifically to a
 ## Phases  
 Main Phase  (Configuration, phase execution)
    0) Initial  
+  
 Broad Phases  (Metadata collection, transformation, and validation)  
    1) Metadata Collection  
    2) Name Checking  
    3) Broad Type Inference  
+  
 Narrow Phases  (AST validation, transformation, and output)  
    4) Narrow Type Inference  
    5) Type Checking  
