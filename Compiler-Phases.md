@@ -3,13 +3,13 @@
 Compilation is split up into phases. These phases are designed specifically to allow Hawk to process massive projects with thousands of large files, without totally smashing the ram. To accomplish this, only one file or ast should be held in memory at a time, though these phases will allow for some parallel processing to occur.
 
 ## Phases  
-Main Phase  (Configuration, phase execution)
-   0) Initial  
+**Main Phase**  (Configuration, phase execution)
+   _0)_ Initial  
   
-Broad Phases  (Metadata collection, transformation, and validation)  
-   1) Metadata Collection  
-   2) Name Checking  
-   3) Broad Type Inference  
+**Broad Phases**  (Metadata collection, transformation, and validation)  
+_   1)_ Metadata Collection  
+_   2)_ Name Checking  
+_   3)_ Broad Type Inference  
   
 Narrow Phases  (AST validation, transformation, and output)  
    4) Narrow Type Inference  
