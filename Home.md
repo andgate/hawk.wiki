@@ -13,7 +13,7 @@ Learn to write programs in Hawk using this wiki! These pages also serve as the s
 
 
 ### Things to come  
-** Compiler Technology **
+** Compiler Technology **  
 Parsing with alex/Earley  
 Database with Acid+Ix+Lens  
 AST Analysis with Bi-Plate (and possibly bound)  
