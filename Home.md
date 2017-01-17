@@ -17,8 +17,7 @@ Parsing with alex/Earley
 Database with Acid+Ix+Lens  
 AST Analysis with Bi-Plate (and possibly bound)  
 
-**Language changes**  (these are just proposals)   
-Introduce flow-based programming and a flow checker as well.  
-Introduce notation for a lifetime system.  
+**Language Change Proposals**  
 Develop a macro system useful enough to move most of the syntax into the base library.  
-Low-Level Interface system for calling out to libraries, system, etc?  
+Introduce flow-based programming and a flow checker as well. (easy with an earley parser)  
+Inline assembly language?  
