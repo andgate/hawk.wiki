@@ -17,8 +17,22 @@ Learn to write programs in Hawk using this wiki! These pages also serve as the s
 Parsing with alex/Earley  
 Database with Acid+Ix+Lens  
 AST Analysis with Bi-Plate (and possibly bound)  
-
+  
+**Language Features**  
+whitespace layout  
+Strong Type System (type inference, type classes, type vars, etc.)  
+Low level, c-like features  
+impure functions (statement blocks)  
+mutable values  
+pointers  
+manual memory management  
+mixfix operator definitions  
+function overload  
+Modules do not generate dependency cycles  
+  
 **Language Change Proposals**  
-Hygenic Macros    
+Hygenic Macros  
 Flow checker  
 Assembly blocks (may be apart of macros as well)  
+
+Ideally, once the change proposals are sorted out, Hawk will be ready for production!
