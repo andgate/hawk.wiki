@@ -18,6 +18,6 @@ Database with Acid+Ix+Lens
 AST Analysis with Bi-Plate (and possibly bound)  
 
 **Language Change Proposals**  
-Develop a macro system useful enough to move most of the syntax into the base library.  
-Introduce flow-based programming and a flow checker as well. (easy with an earley parser)  
-Inline assembly language?  
+Hygenic Macros    
+Flow checker  
+Assembly blocks (may be apart of macros as well)  
