@@ -18,9 +18,7 @@ Database with Acid+Ix+Lens
 AST Analysis with Bi-Plate (and possibly bound)  
 
 **Language changes**  (these are just proposals)   
+Introduce flow-based programming and a flow checker as well.  
 Introduce notation for a lifetime system.  
 Develop a macro system useful enough to move most of the syntax into the base library.  
-Introduce flow-based programming and a flow checker as well.  
-Low-Level Interface system for calling out to libraries, system, etc?
-
-With a lifetime checker, a macro system, and a flow checker, there are three compile-time systems that can be added onto Hawk.
+Low-Level Interface system for calling out to libraries, system, etc?  
