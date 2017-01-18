@@ -34,5 +34,5 @@ Modules do not generate dependency cycles
 Hygenic Macros  
 Flow checker  
 Assembly blocks (may be apart of macros as well)  
-
-Ideally, once the change proposals are sorted out, Hawk will be ready for production!
+  
+Ideally, these proposals can be sorted out while the compiler phases are developed and put together.  
