@@ -33,6 +33,6 @@ Modules do not generate dependency cycles
 **Language Change Proposals**  
 Hygenic Macros  
 Flow checker  
-Assembly blocks (may be apart of macros as well)  
+Language Inlining (asm and c for now)
   
 Ideally, these proposals can be sorted out while the compiler phases are developed and put together.  
