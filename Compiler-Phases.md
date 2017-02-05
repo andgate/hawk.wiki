@@ -32,15 +32,11 @@ First, the compiler searches the current working directory for a project configu
 
 ## Phase 1: Metadata Collection
   
-While headers are a very useful source of information for a compiler, they are a burden for the programmer.Most modern languages do away with headers, and simply collect and store their own metadata. Hawk follows this trend. Metadata is an expressionless form of the ast. This is a lightweight way to store information about a module. Essentially, metadata collection enables quick access to the properties of an item, such as name and type. This is required by later phases.  
+While headers are a very useful source of information for a compiler, they are a burden for the programmer.Most modern languages do away with headers, and simply collect and store their own metadata. Hawk follows this trend. Metadata is an expressionless form of the ast. This is a lightweight way to store information about a module. Metadata is stored in a local sqlite database, which simplifies later stages.
 
-With a compiler loaded, a list of source dependencies is now available. With that, the compiler can start with metadata generation. Metadata Collection is a process that is applied to each source file, and is easily done in parallel.  
-a) Parse the file with a special metadata parser, resulting in a MetaModule ast.
-b) Rename to items to their fully qualified forms.  
-c) Generate any necessary metadata information, such as dependencies, name index, etc.  
-d) Serialize the the Module.Meta ast to the metadata tmp directory, using the module's full pathname as the filename.  
-  
-This is intended to be done with JSON, but a sqlite database may turn out to be more appropriate. Anyways, when the temporary metadata directory is filled up, the compiler is ready for the next phase. 
+File by file, a metadata parser is run on source code, which produces an expressionless form of the syntax tree. This information is enough to fill the sqlite tables on disk. Once all the files are parsed, all the metadata is now loaded onto disk. While it might be faster to load this data into memory, Hawk intends to support large projects, and so storing metadata on disk is the fastest way to cache information about some source code.
+
+Each source file is also stored and timestamped into the db. After the initial metadata collection, a secondary collection is run over this source again. The code is once again parsed, but this time with an op-table generated from the db. This is the last time any file will be parsed, and the end result is a set of expressions that need to be name-checked and type-checked.
  
 ## Phase 2: Name Checking
   
