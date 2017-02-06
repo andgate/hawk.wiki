@@ -34,22 +34,22 @@ First, the compiler searches the current working directory for a project configu
   
 While headers are a very useful source of information for a compiler, they are a burden for the programmer.Most modern languages do away with headers, and simply collect and store their own metadata. Hawk follows this trend. Metadata is an expressionless form of the ast. This is a lightweight way to store information about a module. Metadata is stored in a local sqlite database, which simplifies later stages.
 
-File by file, a metadata parser is run on source code, which produces an expressionless form of the syntax tree. This information is enough to fill the sqlite tables on disk. Once all the files are parsed, all the metadata is now loaded onto disk. While it might be faster to load this data into memory, Hawk intends to support large projects, and so storing metadata on disk is the fastest way to cache information about some source code.
+File by file, a metadata parser is run on source code, which produces an expressionless form of the syntax tree. This information is enough to fill the local sqlite db on disk. Once all the files are parsed, all the metadata is now loaded onto disk in that db. While it might be faster to load this data into memory, Hawk intends to support large projects, and storing metadata on disk is the fastest way to cache a large amount of information about the source code.
 
-Each source file is also stored and timestamped into the db. After the initial metadata collection, a secondary collection is run over this source again. The code is once again parsed, but this time with an op-table generated from the db. This is the last time any file will be parsed, and the end result is a set of expressions that need to be name-checked and type-checked.
+Each source file is also stored and time-stamped into the db. After the initial metadata collection, a secondary collection is run over this source again. The code is once again parsed, but this time with an op-table generated from the db. Previously, a basic op-table was used and the result was pretty much thrown away. Instead, the syntax tree will have valid expressions that need to be proven with name-checking and type-checking. This is the last time any file will be parsed, and the end result is a set of expressions that need to be name-checked and type-checked.
  
 ## Phase 2: Name Checking
   
-Ensuring each name in an expression ast has been declared is the next task. With the names of all the module items cached in serialized metadata, is is now possible to traverse the expressions in the syntax ast and validate that all the names are declared, at least in a higher scope.  
+Ensuring each name in an expression ast has been declared is the next task. With the names of all the module items cached in metadata, is is now possible to traverse the expressions in the syntax ast and validate that all the names are declared, at least in a higher scope.  
   
-Each source file can then be processed one at a time. However, since none of the metadata will change during this phase, this phase is open to parallelization. This phases only validates names.  
-The steps for each file are as follows...  
-1) Parse a given file to get a syntax ast.  
-2) Pull in the metadata for that given file, and then pull in the metadata for all the dependencies. The dependency pull needs to be smart, and not pull dependencies that have been pulled in yet.  
-3) Lookup all the names of all the items in metadata, and collect them in a suffix trie.  
-4) Traverse the tree, checking names suffix trie, and failing if not exactly one match is found. Also, renaming terms as needed.  
+Each module in the database can now be name-checked in a few simple steps.
+The steps for each module are as follows...  
+1) Load the current module from db. Gather item names into a dictionary (use a suffix tri), for quick name-checking.
+2) Load each dependency and place item names in the dictionary as well.
+3) Traverse the tree with a stack of scopes, each scope being a binary tree where names introduced in that scope are inserted. When validating a name, if the name isn't in the scope or the dictionary in that order, then the name doesn't exist.
+4) Collect a list of all the names that don't exist for an error report. If no name are found to be non-existent, then the all the expressions are proven to exist.
 
-Typically, the name validation needs to keep track of some state. The main concern for expressions are the introduction of functions and variables into the scope. To manage this, a stack of scopes can typically be kept, and a scope can simply be a trie of some names. Typically, when checking a name, all of the scopes will be checked before the suffix trie is hit.
+Typically, the name validation needs to keep track of some state. The main concern for expressions are the introduction of functions and variables into the scope. To manage this, a stack of scopes can typically be kept, and a scope can simply be a binary tree of names.
 
 (overloaded function names?? name shadowing and renaming??)
 
