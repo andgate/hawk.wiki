@@ -15,7 +15,7 @@ Learn to write programs in Hawk using this wiki! These pages also serve as the s
 ### Things to come  
 **Compiler Technology**  
 Parsing with alex/Earley  
-Database with Acid+Ix+Lens  
+Database with sqlite through persistence+esqueleto
 AST Analysis with Bi-Plate (and possibly bound)  
   
 **Language Features**  
