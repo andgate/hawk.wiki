@@ -34,9 +34,7 @@ First, the compiler searches the current working directory for a project configu
   
 While headers are a very useful source of information for a compiler, they are a burden for the programmer.Most modern languages do away with headers, and simply collect and store their own metadata. Hawk follows this trend. Metadata is an expressionless form of the ast. This is a lightweight way to store information about a module. Metadata is stored in a local sqlite database, which simplifies later stages.
 
-File by file, a metadata parser is run on source code, which produces an expressionless form of the syntax tree. This information is enough to fill the local sqlite db on disk. Once all the files are parsed, all the metadata is now loaded onto disk in that db. While it might be faster to load this data into memory, Hawk intends to support large projects, and storing metadata on disk is the fastest way to cache a large amount of information about the source code.
-
-Each source file is also stored and time-stamped into the db. After the initial metadata collection, a secondary collection is run over this source again. The code is once again parsed, but this time with an op-table generated from the db. Previously, a basic op-table was used and the result was pretty much thrown away. Instead, the syntax tree will have valid expressions that need to be proven with name-checking and type-checking. This is the last time any file will be parsed, and the end result is a set of expressions that need to be name-checked and type-checked.
+Collection consists of parsing and storing the source ast. Expressions and Types are stored as a list of source tokens. Once the top-level has been collected, then for each module in the project, a symbol table is generated and used to parse the given expressions and types correctly, which are then stored in the table as bytestrings. During parsing, the tables provided given enough information to perform name validation during this second parsing phase. At the end of this phase, the database will have enough information to perform type-checking.
  
 ## Phase 2: Name Checking
   
