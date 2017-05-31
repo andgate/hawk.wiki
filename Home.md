@@ -31,8 +31,7 @@ function overload
 Modules do not generate dependency cycles  
   
 **Language Change Proposals**  
-Hygenic Macros  
-Flow checker  
+Hygenic Macros 
 Language Inlining (asm and c for now)
   
 Ideally, these proposals can be sorted out while the compiler phases are developed and put together.  
